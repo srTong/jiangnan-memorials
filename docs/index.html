@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://jiangnan-memorials.jiangnan-jiuyue.workers.dev; base-uri 'none'; form-action 'none'">
+<title>寻访故人 · 审核台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#23483f;background:#f5f2e9;font:16px/1.7 system-ui,sans-serif}main,header>div{max-width:940px;margin:auto;padding:24px}header{background:#21473e;color:#fff8df;border-bottom:4px solid #bca06c}header>div,nav,form,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header b{font:24px serif;letter-spacing:3px}header span{color:#e7cca0;border-left:1px solid #ffffff55;padding-left:14px}button,input{font:inherit;border:1px solid #d7cfbb;border-radius:8px;padding:8px 15px;background:#fffcf4;color:inherit;min-width:0}input{flex:1;width:100%}button{cursor:pointer}button:hover{border-color:#9a7247}button:disabled{opacity:.45;cursor:default}.primary,[aria-pressed=true]{background:#306353;color:white;border-color:#306353}#logout{margin-left:auto;background:transparent;color:white}article,#login{background:#fffdf7;border:1px solid #ded7c6;border-radius:14px;padding:24px;margin:16px 0;overflow-wrap:anywhere}#login{max-width:480px;margin:8vh auto 0;border-top:4px solid #ad814a;box-shadow:0 14px 38px #5335000a}h1,h2{font: bold 24px serif;margin:0 0 14px}small,p{color:#596b65}#login input,#login button{flex:1 0 100%}#login small{display:block;margin-top:15px}#message{text-align:center;color:#974731}#search{margin:18px 0}nav button{flex:auto}footer{justify-content:space-between}.danger,blockquote{color:#923e29}blockquote{background:#faede4;padding:12px;margin:12px 0}article p{white-space:pre-wrap}#empty{text-align:center;padding:64px 0}#empty:before{content:"◇";display:block;color:#b7955a;font-size:32px}[hidden]{display:none!important}@media(max-width:540px){main,header>div{padding:14px}button{padding:9px}nav{display:grid;grid-template-columns:1fr 1fr}header b{font-size:19px}}
+</style>
+<header><div><b>寻访故人</b><span>审核台</span><button hidden id="logout">退出</button></div></header>
+<main>
+<section id="login"><h1>管理员登录</h1><p>输入管理员密钥，或选择本机的密钥文件。</p>
+<form id="signin"><input id="key" type="password" autocomplete="off" placeholder="管理员密钥" aria-label="管理员密钥"><button class="primary">进入审核台</button><button type="button" id="choose">选择密钥文件</button><input hidden type="file" id="file" accept=".txt"></form>
+<small>密钥仅用于本次访问。刷新页面或闲置 15 分钟后需重新登录。</small></section>
+<div id="message" role="status"></div>
+<section hidden id="desk">
+<nav></nav><form id="search"><input id="q" type="search" placeholder="按姓名筛选" maxlength="24"><button>查询</button><button id="refresh" type="button">刷新</button></form>
+<small>仅显示玩家投稿。通过后立即公开，隐藏后停止展示。GitHub 归档单独发布。</small>
+<div id="items"></div><footer><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer>
+</section></main><script src="review.js"></script></html>
