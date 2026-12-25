@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://jiangnan-memorials.jiangnan-jiuyue.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://tenddscixirtenjhqkpl.supabase.co; base-uri 'none'; form-action 'none'">
 <title>寻访故人 · 审核台</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#23483f;background:#f5f2e9;font:16px/1.7 system-ui,sans-serif}main,header>div{max-width:940px;margin:auto;padding:24px}header{background:#21473e;color:#fff8df;border-bottom:4px solid #bca06c}header>div,nav,form,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header b{font:24px serif;letter-spacing:3px}header span{color:#e7cca0;border-left:1px solid #ffffff55;padding-left:14px}button,input{font:inherit;border:1px solid #d7cfbb;border-radius:8px;padding:8px 15px;background:#fffcf4;color:inherit;min-width:0}input{flex:1;width:100%}button{cursor:pointer}button:hover{border-color:#9a7247}button:disabled{opacity:.45;cursor:default}.primary,[aria-pressed=true]{background:#306353;color:white;border-color:#306353}#logout{margin-left:auto;background:transparent;color:white}article,#login{background:#fffdf7;border:1px solid #ded7c6;border-radius:14px;padding:24px;margin:16px 0;overflow-wrap:anywhere}#login{max-width:480px;margin:8vh auto 0;border-top:4px solid #ad814a;box-shadow:0 14px 38px #5335000a}h1,h2{font: bold 24px serif;margin:0 0 14px}small,p{color:#596b65}#login input,#login button{flex:1 0 100%}#login small{display:block;margin-top:15px}#message{text-align:center;color:#974731}#search{margin:18px 0}nav button{flex:auto}footer{justify-content:space-between}.danger,blockquote{color:#923e29}blockquote{background:#faede4;padding:12px;margin:12px 0}article p{white-space:pre-wrap}#empty{text-align:center;padding:64px 0}#empty:before{content:"◇";display:block;color:#b7955a;font-size:32px}[hidden]{display:none!important}@media(max-width:540px){main,header>div{padding:14px}button{padding:9px}nav{display:grid;grid-template-columns:1fr 1fr}header b{font-size:19px}}
@@ -23,11 +23,13 @@ dialog{width:min(580px,94vw);border:1px solid #bca06c;border-radius:15px;backgro
 <h2 id="editTitle" class="wide"></h2>
 <label>姓名<input required name="name" maxlength="24"></label>
 <label>身份<input name="role" maxlength="48"></label>
-<label class="wide">生卒年份或朝代<input name="dynasty" maxlength="80" placeholder="例：1935年 — 2020年，或唐代"></label>
+<label class="wide">朝代<input name="dynasty" maxlength="80"></label>
+<label>出生年月（选填）<input name="birth" maxlength="8" placeholder="1935 或 1935-06"></label>
+<label>去世年月（选填）<input name="death" maxlength="8" placeholder="2020 或 2020-09"></label>
 <label>宅院等级<input name="house_level" type="number" min="1" required></label>
 <label>主人等级<input name="owner_level" type="number" min="1" required></label>
 <label class="wide">生平（最多 400 字）<textarea name="bio" rows="6" maxlength="400"></textarea></label>
 <label class="wide" id="publishRow"><input type="checkbox" id="publish"> 直接公开，否则存入待审核</label>
 <div id="editError" class="wide" role="alert"></div>
 <button type="button" id="cancel">取消</button><button class="primary" id="save">保存</button>
-</form></dialog><script src="review.js?v=2"></script></html>
+</form></dialog><script src="review.js?v=4"></script></html>

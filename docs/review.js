@@ -18,9 +18,9 @@ function element(tag,text,cls=''){
   const el=document.createElement(tag);el.textContent=text;el.className=cls;return el;
 }
 async function api(body){
-  const response=await fetch('https://jiangnan-memorials.jiangnan-jiuyue.workers.dev/api/admin',{
-    method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-    body:JSON.stringify(body),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)
+  const response=await fetch('https://tenddscixirtenjhqkpl.supabase.co/rest/v1/rpc/directory',{
+    method:'POST',headers:{apikey:'sb_publishable_vMGBY3cNUBe6Gk__NIylHQ_fNGmba3j','Content-Type':'application/json'},
+    body:JSON.stringify({route:'admin',payload:{...body,key:token}}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)
   });
   if(response.status===401){exit();throw Error('密钥无效，请重新登录。')}
   if(!response.ok)throw Error(response.status===409?'记录状态已变，请刷新。':'请求失败，请稍后重试。');
@@ -31,7 +31,7 @@ function card(row){
   if(tab==='revisions'){
     const pair=element('div','','compare');
     const before=JSON.parse(row.original);
-    const after=[row.name,row.dynasty,row.role,row.bio];
+    const after=[row.name,row.dynasty,row.role,row.bio,row.birth,row.death];
     pair.append(element('p',['原资料',...before].join('\n')),element('p',['申请更新',...after].join('\n')));
     item.append(element('h2',row.name),pair,element('small','仅更新资料，不改变公开状态。通过后暂停此条的后续归档。'));
     const actions=element('div','','actions');
@@ -104,7 +104,7 @@ $('prev').onclick=()=>{offset-=10;load()};
 $('next').onclick=()=>{offset+=10;load()};
 $('logout').onclick=exit;
 let editing=null;
-const fields=['name','dynasty','role','bio','house_level','owner_level'];
+const fields=['name','dynasty','role','bio','house_level','owner_level','birth','death'];
 function openEditor(row){
   editing=row;
   $('editTitle').textContent=row?'编辑故人':'新增故人';
@@ -113,6 +113,8 @@ function openEditor(row){
   $('editError').textContent='';
   const values=row||{name:'',role:'故人',dynasty:'',bio:'',house_level:1,owner_level:1};
   for(const key of fields)$('edit').elements.namedItem(key).value=values[key]??'';
+  if(/^(生卒年未填|(?:公元前)?(?:[0-9]+|？)年(?:[0-9]+月)? — (?:公元前)?(?:[0-9]+|？)年(?:[0-9]+月)?)$/.test(values.dynasty))
+    $('edit').elements.namedItem('dynasty').value='';
   $('editor').showModal();
 }
 $('new').onclick=()=>openEditor(null);
